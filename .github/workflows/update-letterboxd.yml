@@ -17,8 +17,8 @@ jobs:
         run: python scripts/update_letterboxd.py
       - name: Commit updated feed
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "Zoie Firkins"
+          git config user.email "zmfirkins@gmail.com"
           git add data/letterboxd.json
           if git diff --cached --quiet; then
             echo "No Letterboxd updates."
