@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 
-FEED_URL = "https://letterboxd.com/zmfirkins/rss/"
+FEED_URL = "https://letterboxd.com/LNeedsSleep/rss/"
 OUTPUT_PATH = Path(__file__).resolve().parents[1] / "data" / "letterboxd.json"
 NAMESPACES = {"letterboxd": "https://letterboxd.com"}
 

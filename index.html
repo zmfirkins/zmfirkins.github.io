@@ -1231,7 +1231,6 @@ const libraryGrid = document.getElementById('library-grid');
 const libraryStatus = document.getElementById('library-status');
 const libraryEmpty = document.getElementById('library-empty');
 const libraryCount = document.getElementById('library-count');
-const libraryLetterboxdUsername = 'LNeedsSleep';
 let activeLibraryFilter = 'all';
 
 function makeLibraryStars(rating){
@@ -1340,19 +1339,17 @@ async function loadLibrary(){
     errors.push('spreadsheet');
   }
 
-  if(libraryLetterboxdUsername){
-    try{
-      const response = await fetch(`data/letterboxd.json?v=${Date.now()}`, {cache:'no-store'});
-      if(!response.ok) throw new Error(`Letterboxd feed returned HTTP ${response.status}`);
-      const movies = await response.json();
-      if(!Array.isArray(movies)) throw new Error('Letterboxd feed has an invalid format.');
-      entries = entries.concat(movies
-        .filter(movie=>movie && movie.rating > 0 && movie.title)
-        .map(movie=>({...movie, category:'movie', picture:movie.poster})));
-    }catch(error){
-      console.error('Could not load Letterboxd entries.', error);
-      errors.push('Letterboxd');
-    }
+  try{
+    const response = await fetch(`data/letterboxd.json?v=${Date.now()}`, {cache:'no-store'});
+    if(!response.ok) throw new Error(`Letterboxd feed returned HTTP ${response.status}`);
+    const movies = await response.json();
+    if(!Array.isArray(movies)) throw new Error('Letterboxd feed has an invalid format.');
+    entries = entries.concat(movies
+      .filter(movie=>movie && movie.rating > 0 && movie.title)
+      .map(movie=>({...movie, category:'movie', picture:movie.poster})));
+  }catch(error){
+    console.error('Could not load Letterboxd entries.', error);
+    errors.push('Letterboxd');
   }
 
   entries.filter(entry=>entry && String(entry.title || '').trim()).forEach(entry=>{
